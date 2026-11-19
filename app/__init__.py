@@ -3,7 +3,7 @@ from flask import Flask, render_template
 
 from config import Config
 
-from . import auth, db, main, seguridad
+from . import auth, db, formato, ingresos, main, seguridad
 
 
 def create_app(test_config=None):
@@ -17,6 +17,8 @@ def create_app(test_config=None):
     seguridad.init_app(app)
     app.register_blueprint(auth.bp)
     app.register_blueprint(main.bp)
+    app.register_blueprint(ingresos.bp)
+    app.add_template_filter(formato.moneda, "moneda")
 
     @app.errorhandler(400)
     def solicitud_invalida(_error):
