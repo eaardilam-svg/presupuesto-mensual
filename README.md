@@ -7,15 +7,18 @@ Aplicación web para que los estudiantes registren ingresos y gastos y controlen
 
 **Tecnologías:** MySQL · Python + Flask · HTML, CSS y JavaScript.
 
-## Estado actual — Sprint 1 terminado
+## Estado actual — Sprint 2 terminado
 
 | Historia | Descripción | Puntos | Estado |
 |---|---|---|---|
-| HU-01 | Diseño del modelo de base de datos (4 tablas) | 5 | Terminada |
-| HU-02 | Registro de usuario | 3 | Terminada |
-| HU-03 | Inicio de sesión y panel principal | 3 | Terminada |
+| HU-01 | Diseño del modelo de base de datos | 5 | Terminada (Sprint 1) |
+| HU-02 | Registro de usuario | 3 | Terminada (Sprint 1) |
+| HU-03 | Inicio de sesión y panel principal | 3 | Terminada (Sprint 1) |
+| HU-04 | Registro de ingresos mensuales (`/ingresos`) | 5 | Aceptada (Sprint 2) |
+| HU-05 | Registro de gastos mensuales (`/gastos`) | 5 | Aceptada (Sprint 2) |
+| HU-09 | Límite de intentos de inicio de sesión | 2 | Aceptada con observaciones (Sprint 2) |
 
-Pendiente para los siguientes sprints: registro de ingresos (HU-04), gastos (HU-05) y presupuesto mensual (HU-06).
+Pendiente: definición y resumen del presupuesto (HU-06, HU-07), edición y eliminación (HU-08), recuperación de contraseña (HU-10).
 
 ## Estructura
 
@@ -107,6 +110,7 @@ Las pruebas crean y eliminan su propia base de datos (`presupuesto_mensual_test`
 
 ## Decisiones de seguridad
 
+- Límite de intentos de inicio de sesión: 5 fallos consecutivos por correo bloquean 10 minutos (mismo mensaje exista o no el correo).
 - Las contraseñas se guardan como hash **scrypt** con sal propia (nunca en texto plano).
 - Todas las consultas SQL están parametrizadas (sin inyección SQL).
 - Formularios protegidos con token **CSRF**.
@@ -117,7 +121,7 @@ Las pruebas crean y eliminan su propia base de datos (`presupuesto_mensual_test`
 
 ## Limitaciones conocidas y deuda técnica
 
-- **Sin límite de intentos de login:** falta proteger contra fuerza bruta (por ejemplo, bloqueo temporal tras varios fallos).
+- El límite de intentos de login (HU-09) bloquea por **correo**, no por dirección IP: una tercera persona podría bloquear 10 minutos la cuenta de otra. La tabla `intentos_login` no se limpia sola.
 - **Sin recuperación de contraseña** ni verificación del correo.
 - Las pruebas se ejecutaron sobre MariaDB 10.11 (compatible con MySQL); conviene correrlas también en MySQL 8 antes de la entrega final.
 - Para uso real se debe cambiar `SECRET_KEY`, activar `SESSION_COOKIE_SECURE=1` y servir por HTTPS con un servidor WSGI (no el servidor de desarrollo de Flask).
