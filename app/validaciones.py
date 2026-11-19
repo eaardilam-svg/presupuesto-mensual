@@ -4,6 +4,8 @@ La validación del servidor es la que manda: el JavaScript del navegador solo
 ayuda a la persona usuaria, pero nunca se confía en él.
 """
 import re
+from datetime import date
+from decimal import Decimal
 
 LARGO_NOMBRE_MIN = 2
 LARGO_NOMBRE_MAX = 100
@@ -60,3 +62,72 @@ def validar_registro(nombre, correo, password, confirmacion):
         errores["confirmacion"] = "Confirma tu contraseña."
 
     return errores, {"nombre": nombre, "correo": correo}
+
+
+# ---------------------------------------------------------------------------
+# Ingresos y gastos (Sprint 2)
+# ---------------------------------------------------------------------------
+LARGO_CONCEPTO_MAX = 150
+MONTO_MAXIMO = Decimal("9999999999.99")  # límite de DECIMAL(12,2)
+ANIO_MIN, ANIO_MAX = 2000, 2100
+
+_PATRON_MONTO = re.compile(r"^[0-9]+([.,][0-9]{1,2})?$")
+_PATRON_FECHA = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+
+
+def validar_monto(texto):
+    """Devuelve ``(monto, error)``. El monto se escribe solo con números (ej. 500000 o 500000,50)."""
+    texto = (texto or "").strip()
+    if not texto:
+        return None, "Ingresa el monto."
+    if texto.startswith("-"):
+        return None, "El monto debe ser mayor que 0."
+    if not _PATRON_MONTO.match(texto):
+        return None, "Escribe el monto solo con números, sin puntos de miles ni símbolos. Ejemplo: 500000 o 500000,50."
+    monto = Decimal(texto.replace(",", "."))
+    if monto <= 0:
+        return None, "El monto debe ser mayor que 0."
+    if monto > MONTO_MAXIMO:
+        return None, "El monto es demasiado grande."
+    return monto, None
+
+
+def validar_fecha(texto):
+    """Devuelve ``(fecha, error)``. Formato esperado: AAAA-MM-DD (el que envía el campo de fecha)."""
+    texto = (texto or "").strip()
+    if not texto:
+        return None, "Selecciona la fecha."
+    if not _PATRON_FECHA.match(texto):
+        return None, "La fecha no es válida."
+    try:
+        fecha = date.fromisoformat(texto)
+    except ValueError:
+        return None, "La fecha no es válida."
+    if not ANIO_MIN <= fecha.year <= ANIO_MAX:
+        return None, f"La fecha debe estar entre los años {ANIO_MIN} y {ANIO_MAX}."
+    return fecha, None
+
+
+def validar_texto(texto, etiqueta, maximo=LARGO_CONCEPTO_MAX):
+    """Devuelve ``(texto_limpio, error)`` para un campo de texto obligatorio."""
+    limpio = " ".join((texto or "").split())
+    if not limpio:
+        return None, f"Ingresa {etiqueta}."
+    if len(limpio) > maximo:
+        return None, f"El texto no puede superar {maximo} caracteres."
+    return limpio, None
+
+
+def validar_ingreso(monto, fecha, concepto):
+    """Valida el formulario de ingresos. Devuelve ``(errores, datos)``."""
+    errores, datos = {}, {}
+    datos["monto"], error = validar_monto(monto)
+    if error:
+        errores["monto"] = error
+    datos["fecha"], error = validar_fecha(fecha)
+    if error:
+        errores["fecha"] = error
+    datos["concepto"], error = validar_texto(concepto, "el concepto del ingreso")
+    if error:
+        errores["concepto"] = error
+    return errores, datos

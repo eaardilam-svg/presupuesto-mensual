@@ -1,12 +1,10 @@
 """Registro y consulta de ingresos mensuales (HU-04)."""
-from datetime import date
-from decimal import Decimal
-
 from flask import Blueprint, flash, g, redirect, render_template, request, url_for
 
 from . import fechas
 from .auth import login_required
 from .db import get_db
+from .validaciones import validar_ingreso
 
 bp = Blueprint("ingresos", __name__, url_prefix="/ingresos")
 
@@ -59,19 +57,26 @@ def _mostrar(errores, valores, estado=200):
     )
 
 
-@bp.route("/", methods=("GET", "POST"))
+@bp.route("", methods=("GET", "POST"))
 @login_required
 def index():
     if request.method == "GET":
         return _mostrar({}, {})
 
     valores = {k: request.form.get(k, "") for k in ("monto", "fecha", "concepto")}
-    try:
-        monto = Decimal(valores["monto"].strip())
-        fecha = date.fromisoformat(valores["fecha"])
-    except Exception:
-        return _mostrar({"monto": "Revisa el monto y la fecha."}, valores, 400)
+    errores, datos = validar_ingreso(valores["monto"], valores["fecha"], valores["concepto"])
+    if errores:
+        return _mostrar(errores, valores, 400)
 
-    crear_ingreso(g.usuario["id"], monto, fecha, valores["concepto"].strip())
-    flash("Ingreso registrado correctamente.", "exito")
+    # El dueño del ingreso SIEMPRE es la persona de la sesión; el formulario no puede cambiarlo.
+    crear_ingreso(g.usuario["id"], datos["monto"], datos["fecha"], datos["concepto"])
+    hoy = fechas.hoy()
+    if (datos["fecha"].year, datos["fecha"].month) == (hoy.year, hoy.month):
+        flash("Ingreso registrado correctamente.", "exito")
+    else:
+        flash(
+            "Ingreso registrado correctamente. No aparece en la lista porque su fecha es de otro mes; "
+            "el listado muestra solo el mes actual.",
+            "aviso",
+        )
     return redirect(url_for("ingresos.index"))
