@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block titulo %}Ingresos{% endblock %}
+{% block clase_body %}pagina-panel{% endblock %}
+{% block cuerpo %}
+{% set activo = 'ingresos' %}
+{% include "_barra.html" %}
+
+<main class="contenido">
+  {% include "_mensajes.html" %}
+
+  <section class="encabezado-seccion">
+    <h1>Ingresos de {{ mes_nombre }} {{ anio }}</h1>
+    <p>Registra el dinero que recibes y consulta lo que llevas en el mes.</p>
+  </section>
+
+  <section class="tarjeta-seccion" aria-labelledby="titulo-nuevo">
+    <h2 id="titulo-nuevo">Registrar un ingreso</h2>
+    <form method="post" action="{{ url_for('ingresos.index') }}" class="formulario formulario-movimiento" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="campo{% if errores.monto %} con-error{% endif %}">
+        <label for="monto">Monto (COP)</label>
+        <input id="monto" name="monto" type="text" inputmode="decimal" autocomplete="off" maxlength="16" required
+               placeholder="Ej: 500000" value="{{ valores.monto or '' }}"
+               {% if errores.monto %}aria-invalid="true" aria-describedby="error-monto"{% endif %}>
+        {% if errores.monto %}<p class="error" id="error-monto">{{ errores.monto }}</p>{% endif %}
+      </div>
+
+      <div class="campo{% if errores.fecha %} con-error{% endif %}">
+        <label for="fecha">Fecha</label>
+        <input id="fecha" name="fecha" type="date" required value="{{ valores.fecha or hoy_iso }}"
+               {% if errores.fecha %}aria-invalid="true" aria-describedby="error-fecha"{% endif %}>
+        {% if errores.fecha %}<p class="error" id="error-fecha">{{ errores.fecha }}</p>{% endif %}
+      </div>
+
+      <div class="campo campo-ancho{% if errores.concepto %} con-error{% endif %}">
+        <label for="concepto">Concepto</label>
+        <input id="concepto" name="concepto" type="text" maxlength="150" required
+               placeholder="Ej: Mesada, monitoría, trabajo de medio tiempo" value="{{ valores.concepto or '' }}"
+               {% if errores.concepto %}aria-invalid="true" aria-describedby="error-concepto"{% endif %}>
+        {% if errores.concepto %}<p class="error" id="error-concepto">{{ errores.concepto }}</p>{% endif %}
+      </div>
+
+      <div class="acciones-formulario">
+        <button type="submit" class="boton boton-primario boton-auto">Guardar ingreso</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="tarjeta-seccion" aria-labelledby="titulo-listado">
+    <h2 id="titulo-listado">Ingresos del mes</h2>
+    {% if ingresos %}
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead>
+          <tr><th scope="col">Fecha</th><th scope="col">Concepto</th><th scope="col" class="num">Monto</th></tr>
+        </thead>
+        <tbody>
+          {% for i in ingresos %}
+          <tr>
+            <td>{{ i.fecha.strftime('%d/%m/%Y') }}</td>
+            <td>{{ i.concepto }}</td>
+            <td class="num">{{ i.monto | moneda }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr><th scope="row" colspan="2">Total del mes</th><td class="num total" id="total-mes">{{ total | moneda }}</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    {% else %}
+    <p class="vacio">Aún no registras ingresos en {{ mes_nombre }}. Usa el formulario de arriba para agregar el primero.</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

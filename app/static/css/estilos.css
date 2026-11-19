@@ -189,3 +189,46 @@ a:hover { color: var(--verde-900); }
 @media (prefers-reduced-motion: no-preference) {
   .boton, .campo input { transition: background .15s, border-color .15s, box-shadow .15s; }
 }
+
+/* ---------- Ingresos y gastos (Sprint 2) ---------- */
+.navegacion { display: flex; gap: .25rem; flex-wrap: wrap; }
+.navegacion a {
+  text-decoration: none; padding: .4rem .8rem; border-radius: 8px; color: var(--texto-suave); font-weight: 600;
+}
+.navegacion a:hover { background: var(--verde-50); color: var(--verde-900); }
+.navegacion a[aria-current="page"] { background: var(--verde-100); color: var(--verde-900); }
+
+.encabezado-seccion { margin-bottom: 1.5rem; }
+.encabezado-seccion h1 { font-size: 1.8rem; }
+.encabezado-seccion p { margin: 0; color: var(--texto-suave); }
+
+.tarjeta-seccion {
+  background: #fff; border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;
+}
+.tarjeta-seccion h2 { font-size: 1.15rem; margin-bottom: 1rem; }
+
+.formulario-movimiento { grid-template-columns: 1fr; }
+.formulario-movimiento .campo-ancho, .formulario-movimiento .acciones-formulario { grid-column: 1 / -1; }
+.campo select, .campo textarea {
+  width: 100%; font: inherit; padding: .7rem .8rem; border: 1.5px solid var(--borde);
+  border-radius: 8px; background: #fff; color: var(--texto);
+}
+.campo select:focus { outline: none; border-color: var(--verde-700); box-shadow: 0 0 0 3px rgba(20, 135, 126, .22); }
+.campo.con-error select { border-color: var(--error); background: #fffafa; }
+.boton-auto { width: auto; }
+.etiqueta-enlace { text-decoration: none; }
+.etiqueta-enlace:hover { background: var(--verde-700); color: #fff; }
+
+.tabla-contenedor { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: .97rem; }
+.tabla th, .tabla td { padding: .65rem .6rem; text-align: left; border-bottom: 1px solid var(--borde); }
+.tabla thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); }
+.tabla .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabla tfoot th, .tabla tfoot td { border-bottom: none; border-top: 2px solid var(--verde-700); font-weight: 700; }
+.tabla .total { color: var(--verde-900); font-size: 1.1rem; }
+.vacio { color: var(--texto-suave); margin: 0; }
+
+@media (min-width: 700px) {
+  .formulario-movimiento { grid-template-columns: 1fr 1fr; }
+}

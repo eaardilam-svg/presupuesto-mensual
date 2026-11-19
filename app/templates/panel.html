@@ -2,19 +2,8 @@
 {% block titulo %}Mi panel{% endblock %}
 {% block clase_body %}pagina-panel{% endblock %}
 {% block cuerpo %}
-<header class="barra">
-  <div class="marca marca-barra">
-    <span class="marca-icono" aria-hidden="true">$</span>
-    <span class="marca-nombre">Presupuesto Mensual</span>
-  </div>
-  <div class="barra-usuario">
-    <span class="barra-nombre">{{ g.usuario.nombre }}</span>
-    <form method="post" action="{{ url_for('auth.logout') }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <button type="submit" class="boton boton-secundario boton-pequeno">Cerrar sesión</button>
-    </form>
-  </div>
-</header>
+{% set activo = 'panel' %}
+{% include "_barra.html" %}
 
 <main class="contenido">
   {% include "_mensajes.html" %}
@@ -34,12 +23,12 @@
   </section>
 
   <section aria-labelledby="titulo-modulos">
-    <h2 id="titulo-modulos">Próximamente</h2>
+    <h2 id="titulo-modulos">Tus módulos</h2>
     <div class="modulos">
-      <article class="modulo modulo-pendiente">
+      <article class="modulo">
         <h3>Ingresos</h3>
         <p>Registra el dinero que recibes cada mes.</p>
-        <span class="etiqueta">Próximo sprint</span>
+        <a class="etiqueta etiqueta-enlace" href="{{ url_for('ingresos.index') }}">Abrir ingresos</a>
       </article>
       <article class="modulo modulo-pendiente">
         <h3>Gastos</h3>

@@ -1,0 +1,17 @@
+<header class="barra">
+  <div class="marca marca-barra">
+    <span class="marca-icono" aria-hidden="true">$</span>
+    <span class="marca-nombre">Presupuesto Mensual</span>
+  </div>
+  <nav class="navegacion" aria-label="Secciones">
+    <a href="{{ url_for('main.panel') }}"{% if activo == 'panel' %} aria-current="page"{% endif %}>Panel</a>
+    <a href="{{ url_for('ingresos.index') }}"{% if activo == 'ingresos' %} aria-current="page"{% endif %}>Ingresos</a>
+  </nav>
+  <div class="barra-usuario">
+    <span class="barra-nombre">{{ g.usuario.nombre }}</span>
+    <form method="post" action="{{ url_for('auth.logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="boton boton-secundario boton-pequeno">Cerrar sesión</button>
+    </form>
+  </div>
+</header>
