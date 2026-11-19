@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block titulo %}Gastos{% endblock %}
+{% block clase_body %}pagina-panel{% endblock %}
+{% block cuerpo %}
+{% set activo = 'gastos' %}
+{% include "_barra.html" %}
+
+<main class="contenido">
+  {% include "_mensajes.html" %}
+
+  <section class="encabezado-seccion">
+    <h1>Gastos de {{ mes_nombre }} {{ anio }}</h1>
+    <p>Registra en qué usas tu dinero y mira cuánto llevas gastado en el mes.</p>
+  </section>
+
+  <section class="tarjeta-seccion" aria-labelledby="titulo-nuevo">
+    <h2 id="titulo-nuevo">Registrar un gasto</h2>
+    <form method="post" action="{{ url_for('gastos.index') }}" class="formulario formulario-movimiento" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="campo{% if errores.monto %} con-error{% endif %}">
+        <label for="monto">Monto (COP)</label>
+        <input id="monto" name="monto" type="text" inputmode="decimal" autocomplete="off" maxlength="16" required
+               placeholder="Ej: 25000" value="{{ valores.monto or '' }}"
+               {% if errores.monto %}aria-invalid="true" aria-describedby="error-monto"{% endif %}>
+        {% if errores.monto %}<p class="error" id="error-monto">{{ errores.monto }}</p>{% endif %}
+      </div>
+
+      <div class="campo{% if errores.fecha %} con-error{% endif %}">
+        <label for="fecha">Fecha</label>
+        <input id="fecha" name="fecha" type="date" required value="{{ valores.fecha or hoy_iso }}"
+               {% if errores.fecha %}aria-invalid="true" aria-describedby="error-fecha"{% endif %}>
+        {% if errores.fecha %}<p class="error" id="error-fecha">{{ errores.fecha }}</p>{% endif %}
+      </div>
+
+      <div class="campo{% if errores.categoria %} con-error{% endif %}">
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria" required
+                {% if errores.categoria %}aria-invalid="true" aria-describedby="error-categoria"{% endif %}>
+          <option value="">Selecciona una categoría</option>
+          {% for c in categorias %}
+          <option value="{{ c }}"{% if valores.categoria == c %} selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+        {% if errores.categoria %}<p class="error" id="error-categoria">{{ errores.categoria }}</p>{% endif %}
+      </div>
+
+      <div class="campo{% if errores.descripcion %} con-error{% endif %}">
+        <label for="descripcion">Descripción (opcional)</label>
+        <input id="descripcion" name="descripcion" type="text" maxlength="150"
+               placeholder="Ej: Almuerzo en la universidad" value="{{ valores.descripcion or '' }}"
+               {% if errores.descripcion %}aria-invalid="true" aria-describedby="error-descripcion"{% endif %}>
+        {% if errores.descripcion %}<p class="error" id="error-descripcion">{{ errores.descripcion }}</p>{% endif %}
+      </div>
+
+      <div class="acciones-formulario">
+        <button type="submit" class="boton boton-primario boton-auto">Guardar gasto</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="tarjeta-seccion" aria-labelledby="titulo-listado">
+    <h2 id="titulo-listado">Gastos del mes</h2>
+    {% if gastos %}
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th><th scope="col">Categoría</th><th scope="col">Descripción</th>
+            <th scope="col" class="num">Monto</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for g_ in gastos %}
+          <tr>
+            <td>{{ g_.fecha.strftime('%d/%m/%Y') }}</td>
+            <td>{{ g_.categoria }}</td>
+            <td>{{ g_.descripcion or '—' }}</td>
+            <td class="num">{{ g_.monto | moneda }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr><th scope="row" colspan="3">Total del mes</th><td class="num total" id="total-mes">{{ total | moneda }}</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    {% else %}
+    <p class="vacio">Aún no registras gastos en {{ mes_nombre }}. Usa el formulario de arriba para agregar el primero.</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}
