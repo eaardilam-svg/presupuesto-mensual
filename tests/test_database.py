@@ -39,7 +39,9 @@ def _insertar_usuario(conexion, correo="a@example.com", nombre="Usuaria A"):
 def test_existen_las_cuatro_tablas(conexion_bd):
     filas = _consultar(conexion_bd, "SHOW TABLES")
     tablas = {list(fila.values())[0] for fila in filas}
-    assert tablas == {"usuarios", "ingresos", "gastos", "presupuestos"}
+    # Desde el Sprint 2 se agrega intentos_login (HU-09); las 4 tablas de HU-01 siguen presentes.
+    assert {"usuarios", "ingresos", "gastos", "presupuestos"} <= tablas
+    assert tablas == {"usuarios", "ingresos", "gastos", "presupuestos", "intentos_login"}
 
 
 def test_columnas_de_usuarios(conexion_bd):
@@ -69,7 +71,7 @@ def test_tablas_usan_innodb_y_utf8mb4(conexion_bd):
         "FROM information_schema.tables WHERE table_schema = %s",
         (NOMBRE_BD_PRUEBAS,),
     )
-    assert len(filas) == 4
+    assert len(filas) == 5  # 4 de HU-01 + intentos_login (HU-09)
     for fila in filas:
         assert fila["e"] == "InnoDB", fila["t"]
         assert fila["c"].startswith("utf8mb4"), fila["t"]

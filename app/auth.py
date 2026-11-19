@@ -4,7 +4,7 @@ import functools
 from flask import Blueprint, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from . import usuarios
+from . import intentos, usuarios
 from .validaciones import normalizar_correo, validar_registro
 
 bp = Blueprint("auth", __name__)
@@ -13,6 +13,8 @@ bp = Blueprint("auth", __name__)
 # registrado para que la respuesta tarde lo mismo y no se pueda descubrir qué
 # correos existen midiendo tiempos.
 _HASH_FICTICIO = generate_password_hash("contraseña-ficticia-que-nadie-usa-1")
+
+MENSAJE_BLOQUEO = "Demasiados intentos fallidos. Por seguridad, espera unos minutos antes de volver a intentarlo."
 
 
 @bp.before_app_request
@@ -87,11 +89,24 @@ def login():
     if errores:
         return render_template("login.html", errores=errores, valores={"correo": correo}, error_general=None), 400
 
+    # HU-09: el mismo mensaje se muestra exista o no el correo, y no se revisa la contraseña.
+    if intentos.esta_bloqueado(correo):
+        return (
+            render_template(
+                "login.html",
+                errores={},
+                valores={"correo": correo},
+                error_general=MENSAJE_BLOQUEO,
+            ),
+            429,
+        )
+
     usuario = usuarios.obtener_por_correo(correo)
     hash_guardado = usuario["password_hash"] if usuario else _HASH_FICTICIO
     contrasena_correcta = check_password_hash(hash_guardado, password)
 
     if usuario is None or not contrasena_correcta:
+        intentos.registrar_fallo(correo)
         # Mensaje genérico: no revela si el correo existe o no.
         return (
             render_template(
@@ -103,6 +118,7 @@ def login():
             401,
         )
 
+    intentos.reiniciar(correo)
     session.clear()  # descarta cualquier sesión previa antes de iniciar la nueva
     session["usuario_id"] = usuario["id"]
     session.permanent = True

@@ -89,3 +89,18 @@ CREATE TABLE IF NOT EXISTS presupuestos (
     CONSTRAINT ck_presupuestos_mes     CHECK (mes BETWEEN 1 AND 12),
     CONSTRAINT ck_presupuestos_anio    CHECK (anio BETWEEN 2000 AND 2100)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------
+-- intentos_login: intentos fallidos consecutivos de inicio de sesion por
+-- correo (Sprint 2 - HU-09). Tras 5 fallos seguidos se bloquea el correo
+-- durante 10 minutos (bloqueado_hasta). Un inicio de sesion correcto borra
+-- la fila. No lleva llave foranea a proposito: tambien se cuentan los
+-- intentos con correos que no existen, para no revelar que cuentas hay.
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS intentos_login (
+    correo           VARCHAR(150)       NOT NULL,
+    fallos           SMALLINT UNSIGNED  NOT NULL DEFAULT 0,
+    ultimo_fallo     DATETIME           NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    bloqueado_hasta  DATETIME           NULL,
+    CONSTRAINT pk_intentos_login PRIMARY KEY (correo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

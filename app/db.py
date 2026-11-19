@@ -86,7 +86,7 @@ def init_db_command(seed):
     conexion = conectar(sin_base=True)
     try:
         ejecutar_script(conexion, RUTA_SCHEMA, nombre_bd=nombre)
-        click.echo(f"Base de datos '{nombre}' creada con sus 4 tablas.")
+        click.echo(f"Base de datos '{nombre}' creada con sus 5 tablas.")
         if seed:
             ejecutar_script(conexion, RUTA_SEED, nombre_bd=nombre)
             click.echo("Datos de ejemplo cargados (demo@example.com / Demo12345).")

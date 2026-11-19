@@ -26,6 +26,7 @@ def _limpiar_tablas(nombre_bd):
     conexion = conectar(config={**CONFIG_CONEXION, "DB_NAME": nombre_bd})
     try:
         with conexion.cursor() as cursor:
+            cursor.execute("DELETE FROM intentos_login")
             cursor.execute("DELETE FROM usuarios")  # ingresos, gastos y presupuestos caen en cascada
         conexion.commit()
     finally:
