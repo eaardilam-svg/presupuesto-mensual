@@ -131,3 +131,33 @@ def validar_ingreso(monto, fecha, concepto):
     if error:
         errores["concepto"] = error
     return errores, datos
+
+
+# Categorías de gasto permitidas (HU-05). Es la única fuente: el formulario y la validación la usan.
+CATEGORIAS_GASTO = ["Alimentación", "Transporte", "Educación", "Vivienda", "Salud", "Ocio", "Otros"]
+LARGO_DESCRIPCION_MAX = 150
+
+
+def validar_gasto(monto, fecha, categoria, descripcion):
+    """Valida el formulario de gastos. Devuelve ``(errores, datos)``.
+
+    La categoría debe ser exactamente una de ``CATEGORIAS_GASTO``; la descripción es opcional.
+    """
+    errores, datos = {}, {}
+    datos["monto"], error = validar_monto(monto)
+    if error:
+        errores["monto"] = error
+    datos["fecha"], error = validar_fecha(fecha)
+    if error:
+        errores["fecha"] = error
+    categoria = (categoria or "").strip()
+    if not categoria:
+        errores["categoria"] = "Selecciona una categoría."
+    elif categoria not in CATEGORIAS_GASTO:
+        errores["categoria"] = "Selecciona una de las categorías de la lista."
+    datos["categoria"] = categoria
+    descripcion = " ".join((descripcion or "").split())
+    if len(descripcion) > LARGO_DESCRIPCION_MAX:
+        errores["descripcion"] = f"La descripción no puede superar {LARGO_DESCRIPCION_MAX} caracteres."
+    datos["descripcion"] = descripcion or None
+    return errores, datos

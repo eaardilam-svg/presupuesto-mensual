@@ -4,11 +4,9 @@ from flask import Blueprint, flash, g, redirect, render_template, request, url_f
 from . import fechas
 from .auth import login_required
 from .db import get_db
-from .validaciones import validar_fecha, validar_monto
+from .validaciones import CATEGORIAS_GASTO, validar_gasto
 
 bp = Blueprint("gastos", __name__, url_prefix="/gastos")
-
-CATEGORIAS = ["Alimentación", "Transporte", "Educación", "Vivienda", "Salud", "Ocio", "Otros"]
 
 
 def crear_gasto(usuario_id, monto, fecha, categoria, descripcion):
@@ -51,7 +49,7 @@ def _mostrar(errores, valores, estado=200):
             valores=valores,
             gastos=filas,
             total=total,
-            categorias=CATEGORIAS,
+            categorias=CATEGORIAS_GASTO,
             mes_nombre=fechas.nombre_mes(hoy.month),
             anio=hoy.year,
             hoy_iso=hoy.isoformat(),
@@ -67,18 +65,19 @@ def index():
         return _mostrar({}, {})
 
     valores = {k: request.form.get(k, "") for k in ("monto", "fecha", "categoria", "descripcion")}
-    errores = {}
-    monto, error = validar_monto(valores["monto"])
-    if error:
-        errores["monto"] = error
-    fecha, error = validar_fecha(valores["fecha"])
-    if error:
-        errores["fecha"] = error
-    if not valores["categoria"].strip():
-        errores["categoria"] = "Selecciona una categoría."
+    errores, datos = validar_gasto(valores["monto"], valores["fecha"], valores["categoria"], valores["descripcion"])
     if errores:
         return _mostrar(errores, valores, 400)
 
-    crear_gasto(g.usuario["id"], monto, fecha, valores["categoria"].strip(), valores["descripcion"].strip() or None)
-    flash("Gasto registrado correctamente.", "exito")
+    # El dueño del gasto SIEMPRE es la persona de la sesión; el formulario no puede cambiarlo.
+    crear_gasto(g.usuario["id"], datos["monto"], datos["fecha"], datos["categoria"], datos["descripcion"])
+    hoy = fechas.hoy()
+    if (datos["fecha"].year, datos["fecha"].month) == (hoy.year, hoy.month):
+        flash("Gasto registrado correctamente.", "exito")
+    else:
+        flash(
+            "Gasto registrado correctamente. No aparece en la lista porque su fecha es de otro mes; "
+            "el listado muestra solo el mes actual.",
+            "aviso",
+        )
     return redirect(url_for("gastos.index"))
