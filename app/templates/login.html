@@ -1,0 +1,35 @@
+{% extends "auth_base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block formulario %}
+<h1 id="titulo-formulario">Iniciar sesión</h1>
+<p class="subtitulo">Ingresa con tu correo y contraseña.</p>
+
+{% if error_general %}
+  <div class="alerta alerta-error" role="alert">{{ error_general }}</div>
+{% endif %}
+
+<form method="post" action="{{ url_for('auth.login') }}" class="formulario" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="campo{% if errores.correo %} con-error{% endif %}">
+    <label for="correo">Correo electrónico</label>
+    <input id="correo" name="correo" type="email" autocomplete="email" maxlength="150" required
+           value="{{ valores.correo or '' }}"{% if errores.correo %} aria-invalid="true" aria-describedby="error-correo"{% endif %}>
+    {% if errores.correo %}<p class="error" id="error-correo">{{ errores.correo }}</p>{% endif %}
+  </div>
+
+  <div class="campo{% if errores.password %} con-error{% endif %}">
+    <label for="password">Contraseña</label>
+    <div class="campo-password">
+      <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required
+             {% if errores.password %}aria-invalid="true" aria-describedby="error-password"{% endif %}>
+      <button type="button" class="boton-texto" data-alternar-password="password" aria-pressed="false">Mostrar</button>
+    </div>
+    {% if errores.password %}<p class="error" id="error-password">{{ errores.password }}</p>{% endif %}
+  </div>
+
+  <button type="submit" class="boton boton-primario">Ingresar</button>
+</form>
+
+<p class="pie-formulario">¿Aún no tienes cuenta? <a href="{{ url_for('auth.registro') }}">Regístrate</a></p>
+{% endblock %}

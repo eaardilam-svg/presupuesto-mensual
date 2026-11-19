@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}Mi panel{% endblock %}
+{% block clase_body %}pagina-panel{% endblock %}
+{% block cuerpo %}
+<header class="barra">
+  <div class="marca marca-barra">
+    <span class="marca-icono" aria-hidden="true">$</span>
+    <span class="marca-nombre">Presupuesto Mensual</span>
+  </div>
+  <div class="barra-usuario">
+    <span class="barra-nombre">{{ g.usuario.nombre }}</span>
+    <form method="post" action="{{ url_for('auth.logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="boton boton-secundario boton-pequeno">Cerrar sesión</button>
+    </form>
+  </div>
+</header>
+
+<main class="contenido">
+  {% include "_mensajes.html" %}
+
+  <section class="bienvenida">
+    <h1>¡Hola, {{ g.usuario.nombre.split(' ')[0] }}!</h1>
+    <p>Iniciaste sesión correctamente. Este es tu panel principal.</p>
+  </section>
+
+  <section class="cuenta" aria-labelledby="titulo-cuenta">
+    <h2 id="titulo-cuenta">Tu cuenta</h2>
+    <dl>
+      <div><dt>Nombre</dt><dd>{{ g.usuario.nombre }}</dd></div>
+      <div><dt>Correo</dt><dd>{{ g.usuario.correo }}</dd></div>
+      <div><dt>Miembro desde</dt><dd>{{ g.usuario.fecha_registro.strftime('%d/%m/%Y') }}</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="titulo-modulos">
+    <h2 id="titulo-modulos">Próximamente</h2>
+    <div class="modulos">
+      <article class="modulo modulo-pendiente">
+        <h3>Ingresos</h3>
+        <p>Registra el dinero que recibes cada mes.</p>
+        <span class="etiqueta">Próximo sprint</span>
+      </article>
+      <article class="modulo modulo-pendiente">
+        <h3>Gastos</h3>
+        <p>Clasifica en qué usas tu dinero.</p>
+        <span class="etiqueta">Próximo sprint</span>
+      </article>
+      <article class="modulo modulo-pendiente">
+        <h3>Presupuesto</h3>
+        <p>Define un límite mensual y mira cómo vas.</p>
+        <span class="etiqueta">Próximo sprint</span>
+      </article>
+    </div>
+  </section>
+</main>
+{% endblock %}

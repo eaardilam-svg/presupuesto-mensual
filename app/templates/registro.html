@@ -1,0 +1,51 @@
+{% extends "auth_base.html" %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block formulario %}
+<h1 id="titulo-formulario">Crear cuenta</h1>
+<p class="subtitulo">Regístrate para empezar a controlar tu presupuesto.</p>
+
+<form method="post" action="{{ url_for('auth.registro') }}" class="formulario" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="campo{% if errores.nombre %} con-error{% endif %}">
+    <label for="nombre">Nombre completo</label>
+    <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required
+           value="{{ valores.nombre or '' }}"{% if errores.nombre %} aria-invalid="true" aria-describedby="error-nombre"{% endif %}>
+    {% if errores.nombre %}<p class="error" id="error-nombre">{{ errores.nombre }}</p>{% endif %}
+  </div>
+
+  <div class="campo{% if errores.correo %} con-error{% endif %}">
+    <label for="correo">Correo electrónico</label>
+    <input id="correo" name="correo" type="email" autocomplete="email" maxlength="150" required
+           value="{{ valores.correo or '' }}"{% if errores.correo %} aria-invalid="true" aria-describedby="error-correo"{% endif %}>
+    {% if errores.correo %}<p class="error" id="error-correo">{{ errores.correo }}</p>{% endif %}
+  </div>
+
+  <div class="campo{% if errores.password %} con-error{% endif %}">
+    <label for="password">Contraseña</label>
+    <div class="campo-password">
+      <input id="password" name="password" type="password" autocomplete="new-password" maxlength="128" required
+             {% if errores.password %}aria-invalid="true" aria-describedby="error-password requisitos"{% else %}aria-describedby="requisitos"{% endif %}>
+      <button type="button" class="boton-texto" data-alternar-password="password" aria-pressed="false">Mostrar</button>
+    </div>
+    {% if errores.password %}<p class="error" id="error-password">{{ errores.password }}</p>{% endif %}
+    <ul class="requisitos" id="requisitos">
+      <li data-regla="longitud">Al menos 8 caracteres</li>
+      <li data-regla="letra">Una letra</li>
+      <li data-regla="numero">Un número</li>
+    </ul>
+  </div>
+
+  <div class="campo{% if errores.confirmacion %} con-error{% endif %}">
+    <label for="confirmacion">Confirmar contraseña</label>
+    <input id="confirmacion" name="confirmacion" type="password" autocomplete="new-password" maxlength="128" required
+           {% if errores.confirmacion %}aria-invalid="true" aria-describedby="error-confirmacion"{% endif %}>
+    {% if errores.confirmacion %}<p class="error" id="error-confirmacion">{{ errores.confirmacion }}</p>{% endif %}
+    <p class="ayuda" id="ayuda-coincidencia" data-regla="coinciden" hidden>Las contraseñas coinciden</p>
+  </div>
+
+  <button type="submit" class="boton boton-primario">Crear cuenta</button>
+</form>
+
+<p class="pie-formulario">¿Ya tienes cuenta? <a href="{{ url_for('auth.login') }}">Inicia sesión</a></p>
+{% endblock %}

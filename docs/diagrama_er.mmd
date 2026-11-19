@@ -1,0 +1,43 @@
+---
+title: Modelo entidad-relación — Sistema de presupuesto mensual (Sprint 1)
+---
+erDiagram
+    USUARIOS ||--o{ INGRESOS : "registra"
+    USUARIOS ||--o{ GASTOS : "registra"
+    USUARIOS ||--o{ PRESUPUESTOS : "define"
+
+    USUARIOS {
+        INT id PK
+        VARCHAR nombre "NOT NULL"
+        VARCHAR correo UK "único"
+        VARCHAR password_hash "hash, nunca texto plano"
+        DATETIME fecha_registro
+    }
+
+    INGRESOS {
+        INT id PK
+        INT usuario_id FK "usuarios.id"
+        DECIMAL monto "mayor que 0"
+        DATE fecha
+        VARCHAR concepto
+        DATETIME fecha_creacion
+    }
+
+    GASTOS {
+        INT id PK
+        INT usuario_id FK "usuarios.id"
+        DECIMAL monto "mayor que 0"
+        DATE fecha
+        VARCHAR categoria
+        VARCHAR descripcion "opcional"
+        DATETIME fecha_creacion
+    }
+
+    PRESUPUESTOS {
+        INT id PK
+        INT usuario_id FK "usuarios.id"
+        SMALLINT anio "2000 a 2100"
+        TINYINT mes "1 a 12"
+        DECIMAL monto "mayor que 0"
+        DATETIME fecha_creacion
+    }

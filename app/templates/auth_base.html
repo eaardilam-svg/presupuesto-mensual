@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block clase_body %}pagina-auth{% endblock %}
+{% block cuerpo %}
+<main class="auth">
+  <aside class="auth-marca">
+    <div class="marca">
+      <span class="marca-icono" aria-hidden="true">$</span>
+      <span class="marca-nombre">Presupuesto Mensual</span>
+    </div>
+    <h2>Tus finanzas, bajo control.</h2>
+    <p>Registra tus ingresos y gastos, define un presupuesto cada mes y toma mejores decisiones con tu dinero.</p>
+    <ul class="auth-puntos">
+      <li>Pensado para estudiantes de la Universidad INCCA de Colombia</li>
+      <li>Tu contraseña se guarda cifrada, nunca en texto plano</li>
+      <li>Simple: sin cuentas bancarias ni datos sensibles</li>
+    </ul>
+  </aside>
+
+  <section class="auth-formulario" aria-labelledby="titulo-formulario">
+    <div class="tarjeta">
+      {% include "_mensajes.html" %}
+      {% block formulario %}{% endblock %}
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,6 @@
+Flask>=3.0
+PyMySQL>=1.1
+# Necesario para que PyMySQL se autentique con MySQL 8 (caching_sha2_password)
+cryptography>=42
+python-dotenv>=1.0
+pytest>=8.0
