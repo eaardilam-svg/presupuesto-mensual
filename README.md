@@ -98,6 +98,13 @@ pytest
 ```
 Las pruebas crean y eliminan su propia base de datos (`presupuesto_mensual_test`), por lo que **no tocan** tus datos reales.
 
+## Convención de commits y trazabilidad
+
+- **Un commit por tarea del tablero.** El mensaje empieza con el identificador de la tarjeta entre corchetes, por ejemplo `[HU-04] Desarrollo de las rutas de ingresos en Flask`.
+- El cuerpo del commit explica brevemente qué cambia y qué pruebas lo respaldan.
+- Una tarea solo se da por terminada cuando sus pruebas pasan; la tarjeta se mueve a "Terminado" el mismo día del commit y se anota la evidencia en su descripción.
+- Las fechas del historial de Git y de la actividad del tablero son las fechas reales de trabajo; no se modifican después.
+
 ## Decisiones de seguridad
 
 - Las contraseñas se guardan como hash **scrypt** con sal propia (nunca en texto plano).
