@@ -31,10 +31,10 @@ INSERT INTO ingresos (usuario_id, monto, fecha, concepto) VALUES
 
 INSERT INTO gastos (usuario_id, monto, fecha, categoria, descripcion) VALUES
     (@demo_id, 120000.00, '2026-10-02', 'Transporte',          'Recarga de tarjeta de transporte'),
-    (@demo_id, 310000.00, '2026-10-03', 'Alimentacion',        'Almuerzos del mes'),
-    (@demo_id,  85000.00, '2026-10-08', 'Materiales de estudio', 'Fotocopias y libro'),
-    (@demo_id,  60000.00, '2026-10-12', 'Entretenimiento',     'Cine con amigos'),
-    (@ana_id,  150000.00, '2026-10-04', 'Alimentacion',        'Mercado');
+    (@demo_id, 310000.00, '2026-10-03', 'Alimentación',        'Almuerzos del mes'),
+    (@demo_id,  85000.00, '2026-10-08', 'Educación', 'Fotocopias y libro'),
+    (@demo_id,  60000.00, '2026-10-12', 'Ocio',     'Cine con amigos'),
+    (@ana_id,  150000.00, '2026-10-04', 'Alimentación',        'Mercado');
 
 INSERT INTO presupuestos (usuario_id, anio, mes, monto) VALUES
     (@demo_id, 2026, 10, 1000000.00),
