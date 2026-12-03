@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2150" height="1520" viewBox="0 0 2150 1520" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker><marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b03a2e"/></marker></defs>
+<rect width="2150" height="1520" fill="#fff"/>
+<text x="1075.0" y="42" text-anchor="middle" font-size="34" font-weight="bold" fill="#111">Flujo de una versión: del cambio del integrante a producción</text>
+<text x="1075.0" y="76" text-anchor="middle" font-size="22" fill="#333">Sistema web de presupuesto mensual · diseño propuesto (no implementado)</text>
+<rect x="10" y="90" width="2130" height="210" fill="#e3effa" stroke="#999"/>
+<rect x="10" y="90" width="160" height="210" fill="#d0d0d0" stroke="#999"/>
+<text x="90" y="185.0" text-anchor="middle" font-size="22" font-weight="bold">DESARROLLO</text>
+<text x="90" y="211.0" text-anchor="middle" font-size="17">Resp.: Desarrollador</text>
+<rect x="10" y="300" width="2130" height="470" fill="#eeeeee" stroke="#999"/>
+<rect x="10" y="300" width="160" height="470" fill="#d0d0d0" stroke="#999"/>
+<text x="90" y="525.0" text-anchor="middle" font-size="22" font-weight="bold">REPOSITORIO</text>
+<text x="90" y="551.0" text-anchor="middle" font-size="17">y pipeline de CI</text>
+<rect x="10" y="770" width="2130" height="280" fill="#fdebd3" stroke="#999"/>
+<rect x="10" y="770" width="160" height="280" fill="#d0d0d0" stroke="#999"/>
+<text x="90" y="900.0" text-anchor="middle" font-size="22" font-weight="bold">PRUEBAS</text>
+<text x="90" y="926.0" text-anchor="middle" font-size="17">Resp.: Revisor / QA</text>
+<rect x="10" y="1050" width="2130" height="240" fill="#e0f2e4" stroke="#999"/>
+<rect x="10" y="1050" width="160" height="240" fill="#d0d0d0" stroke="#999"/>
+<text x="90" y="1160.0" text-anchor="middle" font-size="22" font-weight="bold">PRODUCCIÓN</text>
+<text x="90" y="1186.0" text-anchor="middle" font-size="19">Resp.: Operaciones</text><text x="90" y="1210.0" text-anchor="middle" font-size="19">y Product Owner</text>
+<rect x="10" y="1290" width="2130" height="210" fill="#fbe9e8" stroke="#999"/>
+<rect x="10" y="1290" width="160" height="210" fill="#d0d0d0" stroke="#999"/>
+<text x="90" y="1385.0" text-anchor="middle" font-size="22" font-weight="bold">FALLO Y</text>
+<text x="90" y="1411.0" text-anchor="middle" font-size="17">RECUPERACIÓN</text>
+<line x1="460.0" y1="190" x2="540.0" y2="190" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+
+<line x1="665" y1="255.0" x2="665" y2="350.0" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+
+<line x1="790.0" y1="415" x2="870.0" y2="415" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+<rect x="814.0" y="383.0" width="32" height="26" fill="#fff" opacity="0.9"/><text x="830.0" y="403.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#222">Sí</text>
+<line x1="1120.0" y1="415" x2="1200.0" y2="415" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+
+<line x1="1450.0" y1="415" x2="1530.0" y2="415" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+
+<line x1="1655" y1="480.0" x2="1655" y2="585.0" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+<rect x="1662.0" y="518.5" width="32" height="26" fill="#fff" opacity="0.9"/><text x="1667.0" y="538.5" text-anchor="start" font-size="21" font-weight="bold" fill="#222">Sí</text>
+<line x1="1530.0" y1="650" x2="1450.0" y2="650" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+
+<line x1="1200.0" y1="650" x2="1120.0" y2="650" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+<rect x="1144.0" y="618.0" width="32" height="26" fill="#fff" opacity="0.9"/><text x="1160.0" y="638.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#222">Sí</text>
+<line x1="870.0" y1="650" x2="790.0" y2="650" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+
+<line x1="665" y1="715.0" x2="665" y2="845.0" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+
+<line x1="790.0" y1="910" x2="870.0" y2="910" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+
+<line x1="1120.0" y1="910" x2="1200.0" y2="910" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+<rect x="1144.0" y="878.0" width="32" height="26" fill="#fff" opacity="0.9"/><text x="1160.0" y="898.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#222">Sí</text>
+<line x1="1325" y1="975.0" x2="1325" y2="1105.0" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+<rect x="1332.0" y="1026.0" width="98" height="26" fill="#fff" opacity="0.9"/><text x="1337.0" y="1046.0" text-anchor="start" font-size="21" font-weight="bold" fill="#222">Aprobada</text>
+<line x1="1450.0" y1="1170" x2="1530.0" y2="1170" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+
+<line x1="1780.0" y1="1170" x2="1860.0" y2="1170" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+<rect x="1804.0" y="1138.0" width="32" height="26" fill="#fff" opacity="0.9"/><text x="1820.0" y="1158.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#222">Sí</text>
+<line x1="1655" y1="1235.0" x2="1655" y2="1330.0" stroke="#b03a2e" stroke-width="3" stroke-dasharray="10,6" marker-end="url(#r)"/>
+<rect x="1662.0" y="1268.5" width="32" height="26" fill="#fff" opacity="0.9"/><text x="1667.0" y="1288.5" text-anchor="start" font-size="21" font-weight="bold" fill="#b03a2e">No</text>
+<line x1="1530.0" y1="1395" x2="1450.0" y2="1395" stroke="#b03a2e" stroke-width="3" stroke-dasharray="10,6" marker-end="url(#r)"/>
+
+<line x1="1200.0" y1="1395" x2="460.0" y2="1395" stroke="#b03a2e" stroke-width="3" stroke-dasharray="10,6" marker-end="url(#r)"/>
+
+<line x1="335" y1="1330.0" x2="335" y2="255.0" stroke="#b03a2e" stroke-width="3" stroke-dasharray="10,6" marker-end="url(#r)"/>
+
+<line x1="540.0" y1="415" x2="363" y2="415" stroke="#b03a2e" stroke-width="3" stroke-dasharray="10,6" marker-end="url(#r)"/>
+<rect x="375.0" y="383.0" width="153" height="26" fill="#fff" opacity="0.9"/><text x="451.5" y="403.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#b03a2e">No: rechazado</text>
+<line x1="1780.0" y1="415" x2="1957" y2="415" stroke="#b03a2e" stroke-width="3" stroke-dasharray="10,6" marker-end="url(#r)"/>
+<rect x="1852.5" y="383.0" width="32" height="26" fill="#fff" opacity="0.9"/><text x="1868.5" y="403.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#b03a2e">No</text>
+<line x1="1325" y1="715.0" x2="1325" y2="752" stroke="#b03a2e" stroke-width="3" stroke-dasharray="10,6" marker-end="url(#r)"/>
+<rect x="1332.0" y="719.5" width="32" height="26" fill="#fff" opacity="0.9"/><text x="1337.0" y="739.5" text-anchor="start" font-size="21" font-weight="bold" fill="#b03a2e">No</text>
+<line x1="995" y1="845.0" x2="995" y2="808" stroke="#b03a2e" stroke-width="3" stroke-dasharray="10,6" marker-end="url(#r)"/>
+<rect x="1002.0" y="812.5" width="109" height="26" fill="#fff" opacity="0.9"/><text x="1007.0" y="832.5" text-anchor="start" font-size="21" font-weight="bold" fill="#b03a2e">No cumple</text>
+<line x1="1450.0" y1="910" x2="1627" y2="910" stroke="#b03a2e" stroke-width="3" stroke-dasharray="10,6" marker-end="url(#r)"/>
+<rect x="1484.0" y="878.0" width="109" height="26" fill="#fff" opacity="0.9"/><text x="1538.5" y="898.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#b03a2e">Rechazada</text>
+<rect x="210.0" y="125.0" width="250" height="130" rx="14" fill="#ffffff" stroke="#1f4e79" stroke-width="3"/>
+<text x="335" y="154" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">1. PUBLICAR CAMBIO</text>
+<text x="335" y="182" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">Resp.: Desarrollador</text>
+<text x="335" y="210" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">commit [ID] y push</text>
+<text x="335" y="238" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">a rama feature/</text>
+<rect x="540.0" y="125.0" width="250" height="130" rx="14" fill="#ffffff" stroke="#1f4e79" stroke-width="3"/>
+<text x="665" y="168" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Pull Request a main</text>
+<text x="665" y="196" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">con lista de</text>
+<text x="665" y="224" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">verificación</text>
+<polygon points="574.0,350.0 756.0,350.0 790.0,415 756.0,480.0 574.0,480.0 540.0,415" fill="#fff0b3" stroke="#9a6b00" stroke-width="3"/>
+<text x="665" y="393" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">CONTROL 1</text>
+<text x="665" y="421" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">Revisión de código</text>
+<text x="665" y="449" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">Resp.: Revisor</text>
+<rect x="870.0" y="350.0" width="250" height="130" rx="14" fill="#ffffff" stroke="#1f4e79" stroke-width="3"/>
+<text x="995" y="393" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">2. OBTENCIÓN</text>
+<text x="995" y="421" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">Pipeline: checkout</text>
+<text x="995" y="449" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">del commit exacto</text>
+<rect x="1200.0" y="350.0" width="250" height="130" rx="14" fill="#ffffff" stroke="#1f4e79" stroke-width="3"/>
+<text x="1325" y="393" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">3. CONSTRUCCIÓN</text>
+<text x="1325" y="421" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">instala dependencias</text>
+<text x="1325" y="449" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">y valida la config.</text>
+<polygon points="1564.0,350.0 1746.0,350.0 1780.0,415 1746.0,480.0 1564.0,480.0 1530.0,415" fill="#fff0b3" stroke="#9a6b00" stroke-width="3"/>
+<text x="1655" y="393" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">CONTROL 2</text>
+<text x="1655" y="421" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">¿Construcción</text>
+<text x="1655" y="449" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">exitosa?</text>
+<rect x="1530.0" y="585.0" width="250" height="130" rx="14" fill="#ffffff" stroke="#1f4e79" stroke-width="3"/>
+<text x="1655" y="614" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">4. VALIDACIÓN</text>
+<text x="1655" y="642" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">pytest (201 pruebas)</text>
+<text x="1655" y="670" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">escaneo de secretos</text>
+<text x="1655" y="698" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">schema.sql limpio</text>
+<polygon points="1234.0,585.0 1416.0,585.0 1450.0,650 1416.0,715.0 1234.0,715.0 1200.0,650" fill="#fff0b3" stroke="#9a6b00" stroke-width="3"/>
+<text x="1325" y="628" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">CONTROL 3</text>
+<text x="1325" y="656" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">¿Todas las</text>
+<text x="1325" y="684" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">pruebas pasan?</text>
+<rect x="870.0" y="585.0" width="250" height="130" rx="14" fill="#ffffff" stroke="#1f4e79" stroke-width="3"/>
+<text x="995" y="628" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">5. EMPAQUETADO</text>
+<text x="995" y="656" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">etiqueta vX.Y.Z</text>
+<text x="995" y="684" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">paquete + SHA-256</text>
+<rect x="540.0" y="585.0" width="250" height="130" rx="14" fill="#ffffff" stroke="#1f4e79" stroke-width="3"/>
+<text x="665" y="628" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">6. ENTREGA</text>
+<text x="665" y="656" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">versión candidata</text>
+<text x="665" y="684" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">publicada (Release)</text>
+<rect x="540.0" y="845.0" width="250" height="130" rx="14" fill="#ffffff" stroke="#1f4e79" stroke-width="3"/>
+<text x="665" y="874" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">7. A PRUEBAS</text>
+<text x="665" y="902" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">Pipeline despliega;</text>
+<text x="665" y="930" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">autoriza el Revisor</text>
+<text x="665" y="958" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">al aprobar el PR</text>
+<polygon points="904.0,845.0 1086.0,845.0 1120.0,910 1086.0,975.0 904.0,975.0 870.0,910" fill="#fff0b3" stroke="#9a6b00" stroke-width="3"/>
+<text x="995" y="888" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">CONTROL 4</text>
+<text x="995" y="916" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">Criterios de</text>
+<text x="995" y="944" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">aceptación (QA)</text>
+<polygon points="1234.0,845.0 1416.0,845.0 1450.0,910 1416.0,975.0 1234.0,975.0 1200.0,910" fill="#fff0b3" stroke="#9a6b00" stroke-width="3"/>
+<text x="1325" y="888" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">CONTROL 5</text>
+<text x="1325" y="916" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">Autoriza producción</text>
+<text x="1325" y="944" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">Product Owner</text>
+<rect x="1200.0" y="1105.0" width="250" height="130" rx="14" fill="#ffffff" stroke="#1f4e79" stroke-width="3"/>
+<text x="1325" y="1148" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">8. A PRODUCCIÓN</text>
+<text x="1325" y="1176" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">Resp.: Operaciones</text>
+<text x="1325" y="1204" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">copia previa de BD</text>
+<polygon points="1564.0,1105.0 1746.0,1105.0 1780.0,1170 1746.0,1235.0 1564.0,1235.0 1530.0,1170" fill="#fff0b3" stroke="#9a6b00" stroke-width="3"/>
+<text x="1655" y="1148" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">CONTROL 6</text>
+<text x="1655" y="1176" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">¿Verificación</text>
+<text x="1655" y="1204" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">posterior correcta?</text>
+<rect x="1860.0" y="1105.0" width="250" height="130" rx="14" fill="#d7f0dc" stroke="#2e7d32" stroke-width="3"/>
+<text x="1985" y="1148" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">VERSIÓN ESTABLE</text>
+<text x="1985" y="1176" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">marcada como</text>
+<text x="1985" y="1204" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">&#x27;última estable&#x27;</text>
+<rect x="1530.0" y="1330.0" width="250" height="130" rx="14" fill="#fbdcda" stroke="#b03a2e" stroke-width="3"/>
+<text x="1655" y="1359" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">RECUPERACIÓN</text>
+<text x="1655" y="1387" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">Ops. + Product Owner</text>
+<text x="1655" y="1415" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">redespliega etiqueta</text>
+<text x="1655" y="1443" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">estable anterior</text>
+<rect x="1200.0" y="1330.0" width="250" height="130" rx="14" fill="#fbdcda" stroke="#b03a2e" stroke-width="3"/>
+<text x="1325" y="1373" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">REGISTRO INCIDENTE</text>
+<text x="1325" y="1401" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">issue + tarjeta Trello</text>
+<text x="1325" y="1429" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">se retira la versión</text>
+<rect x="210.0" y="1330.0" width="250" height="130" rx="14" fill="#fbdcda" stroke="#b03a2e" stroke-width="3"/>
+<text x="335" y="1359" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">RUTA DE FALLO</text>
+<text x="335" y="1387" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">se detiene; sin paquete</text>
+<text x="335" y="1415" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">aviso al autor;</text>
+<text x="335" y="1443" text-anchor="middle" font-size="22" font-weight="normal" fill="#111">nuevo commit</text>
+<circle cx="335" cy="415" r="28" fill="#fbdcda" stroke="#b03a2e" stroke-width="3"/><text x="335" y="424" text-anchor="middle" font-size="26" font-weight="bold" fill="#b03a2e">✗ F</text>
+<circle cx="1985" cy="415" r="28" fill="#fbdcda" stroke="#b03a2e" stroke-width="3"/><text x="1985" y="424" text-anchor="middle" font-size="26" font-weight="bold" fill="#b03a2e">✗ F</text>
+<circle cx="1325" cy="780" r="28" fill="#fbdcda" stroke="#b03a2e" stroke-width="3"/><text x="1325" y="789" text-anchor="middle" font-size="26" font-weight="bold" fill="#b03a2e">✗ F</text>
+<circle cx="995" cy="780" r="28" fill="#fbdcda" stroke="#b03a2e" stroke-width="3"/><text x="995" y="789" text-anchor="middle" font-size="26" font-weight="bold" fill="#b03a2e">✗ F</text>
+<circle cx="1655" cy="910" r="28" fill="#fbdcda" stroke="#b03a2e" stroke-width="3"/><text x="1655" y="919" text-anchor="middle" font-size="26" font-weight="bold" fill="#b03a2e">✗ F</text>
+<rect x="395" y="1085" width="780" height="170" fill="#fff" stroke="#666"/>
+<text x="410" y="1115" font-size="21" font-weight="bold">Cómo leer el diagrama</text>
+<rect x="410" y="1130" width="46" height="26" rx="6" fill="#fff" stroke="#1f4e79" stroke-width="2"/><text x="467" y="1151" font-size="19">Etapa del pipeline</text>
+<polygon points="630,1143 642,1130 676,1130 688,1143 676,1156 642,1156" fill="#fff0b3" stroke="#9a6b00" stroke-width="2"/><text x="698" y="1151" font-size="19">Control / decisión</text>
+<circle cx="895" cy="1143" r="15" fill="#fbdcda" stroke="#b03a2e" stroke-width="2"/><text x="920" y="1151" font-size="19">✗ F = rechazo o fallo</text>
+<text x="410" y="1185" font-size="19">Todo ✗ F lleva al cuadro rojo «RUTA DE FALLO» (izquierda) y de ahí</text>
+<text x="410" y="1211" font-size="19">vuelve al Desarrollador. Línea roja discontinua = ruta de fallo.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiMjllY2I3Yi05YjE2LTQ0YWYtOTk5OS02NmYwZGQ5NDU5Y2MAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJfepCF48HctYx3uVzNQBS8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0NzY4ZTAzZS0yOWY0LTRlZTctYWZjNi01YzUzMjdiMDAxNDdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoOM+YH9IyVmW0MIckjrt3ngAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgggO0m8DUSCxBpu1VtOiMq5uPFWVf/v5qxHYPPj7d17jmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaA/LmItHpIG4hlM9hJJHcckAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMjD6CYHysfSUlN0kxJOzAg7UIWzgmAyfi90ualGkH9NZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUldZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmIyOWVjYjdiLTliMTYtNDRhZi05OTk5LTY2ZjBkZDk0NTljYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjNhOTRkYjMwLTZkMTktNDMwZi1hMjdlLTIwZjZhOTA4NmQ4ZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCA7SbwNRILEGm7VW06Iyrm48VZV/+/mrEdg8+Pt3XuOaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg98msDTw1r8M8rRP7C8dVgPoF6Kpgw5+O0O05+Ws0q5miY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggPLALs52zKF4gnaxAZjalFIvVnsB8/R8L9xkxD6J2lEl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLx6QNCVmQOYgBZ4cl2fgWeG+j4fsRnvTM/B7Pt+X2jNg8U2JDA0kGnDHF1G5XL7EJhw0hUgKKSzyW4ND+C0uRA=</c2pa:manifest></metadata></svg>
